@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELLO PO GIFT</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        p {
+            font-size: 1.8rem;
+            margin-bottom: 60px;
+        }
+
+        button {
+            padding: 30px 100px;
+            font-size: 2.8rem;
+            font-weight: bold;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: #ff4757;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .note {
+            margin-top: 80px;
+            font-size: 1.3rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎁 HELLO PO BESHY! 🎁</h1>
+    <p>May special gift ako para sa'yo!<br>Click mo lang 'yang button 😘</p>
+
+    <button onclick="downloadAllHelloPo()">OPEN GIFT KO 💖</button>
+
+    <div class="note">Isang click lang... promise! 😏</div>
+
+    <script>
+        function downloadAllHelloPo() {
+            // Sweet alert para mukhang exciting
+            alert("🔥 Nagpe-prepare ng 10 HELLO PO surprises para sa'yo...\nSabay-sabay na 'yan beshy! 😍");
+
+            const content = `HELLO PO! 😊
+
+Beshy, nauto kita hahaha 😂💀
+10 files na agad sa downloads mo!
+Love you kahit bobo ka minsan 🤡
+- Your prank master 😈
+
+P.S. Hello po ulit!`;
+
+            // Sabay-sabay na download ng 10 files (no delay!)
+            for (let i = 1; i <= 10; i++) {
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `HELLO PO ${i}.txt`;  // HELLO PO 1.txt to HELLO PO 10.txt
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // Final message after download
+            setTimeout(() => {
+                alert("🎉 DONE! 10 HELLO PO files na-download na agad!\nCheck mo downloads folder mo... HELLO PO TALAGA HAHAHA 💀😂");
+            }, 800);
+        }
+    </script>
+
+</body>
+</html>
